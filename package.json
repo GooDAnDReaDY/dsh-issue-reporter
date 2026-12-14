@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-issue-reporter",
-  "version": "0.1.24",
+  "version": "0.1.26",
   "description": "Preview and submit actionable GitHub bug reports from DeepSeek Harness",
   "license": "MIT",
   "type": "module",
@@ -37,11 +37,14 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2"
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/schemastery": "^3.18.4",
+    "@deepseek-ai/dsh-credentials": "^0.1.7-rc.2 || ^0.2.0-rc.1 || >=0.3.0-alpha.1 <0.4.0-0"
   },
   "scripts": {
     "prepack": "node scripts/build-client.mjs",
-    "test": "node scripts/build-client.mjs && node --test test/*.test.mjs"
+    "test": "node scripts/build-client.mjs && node --test test/*.test.mjs && pnpm audit --prod",
+    "audit": "pnpm audit --prod"
   },
   "repository": {
     "type": "git",
@@ -53,5 +56,13 @@
   },
   "bin": {
     "dsh-report": "./bin/dsh-report.js"
+  },
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.4",
+    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.1"
   }
 }

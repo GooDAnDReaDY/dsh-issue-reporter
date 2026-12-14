@@ -1,9 +1,7 @@
 node_modules/
 .worktrees/
 /.planning/
-/docs/plans/
-/AGENTS.md
-/index.md
+dist/
 *.tgz
 .DS_Store
 *.log
