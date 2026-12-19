@@ -1,3 +1,8 @@
+## 0.1.27 (2026-12-19)
+
+- DSH 0.3 Desktop (#152): HTTP routes accept the admitted owner Peer and fall back to connection.admit when requestRejection is absent; updater POST honors the admitted peer.
+- Hygiene (#153): replaced 56 silent client error-suppression sites with debug logging in source and rebuilt bundle.
+
 ## 0.1.26 (2026-12-14)
 
 ### Fixed
