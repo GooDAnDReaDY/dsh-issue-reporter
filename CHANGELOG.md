@@ -1,3 +1,9 @@
+## 0.1.28 (2026-12-22)
+
+### Fixed
+- Core-extended diagnostic routes (#157): pass the service map into `registerCoreExtendedRoutes` and add explicit 405 method checks on all nine routes (`pulse/status`, `pulse/track`, `pulse/check`, `fix-update/check`, `webhooks/dispatch`, `projects/placement`, `health/watchdog`, `subagent/investigate`, `karma/alerts`). Previously all nine always returned 500 due to an undefined `services` variable.
+- Dependency audit (#156): resolve the active DSH profile (DSH_HOME / DSH_PROFILE / DSH_PROFILE_DIR) and pass the installed package inventory instead of `process.cwd()` with an empty list; added `lib/dependency-profile.js` and tests.
+
 ## 0.1.27 (2026-12-19)
 
 - DSH 0.3 Desktop (#152): HTTP routes accept the admitted owner Peer and fall back to connection.admit when requestRejection is absent; updater POST honors the admitted peer.
