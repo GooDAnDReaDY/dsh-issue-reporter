@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-issue-reporter",
-  "version": "0.1.28",
+  "version": "0.1.29",
   "description": "Preview and submit actionable GitHub bug reports from DeepSeek Harness",
   "license": "MIT",
   "type": "module",
@@ -21,7 +21,8 @@
     "README.zh.md",
     "README.ru.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "SECURITY.md"
   ],
   "dsh": {
     "bundle": {
@@ -44,11 +45,12 @@
   "scripts": {
     "prepack": "node scripts/build-client.mjs",
     "test": "node scripts/build-client.mjs && node --test test/*.test.mjs && pnpm audit --prod",
-    "audit": "pnpm audit --prod"
+    "audit": "pnpm audit --prod",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooDAnDReaDY/dsh-issue-reporter.git"
+    "url": "https://github.com/GooDAnDReaDY/dsh-issue-reporter.git"
   },
   "homepage": "https://github.com/GooDAnDReaDY/dsh-issue-reporter#readme",
   "bugs": {
@@ -59,7 +61,8 @@
   },
   "packageManager": "pnpm@10.33.2",
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "node": ">=22"
   },
   "devDependencies": {
     "@deepseek-ai/schemastery": "^3.18.4",
